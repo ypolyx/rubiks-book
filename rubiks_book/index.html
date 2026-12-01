@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Небольшая иллюстрированная онлайн-книга для начинающих: как собрать кубик Рубика 3×3 по шагам.">
+  <title>Кубик Рубика — инструкция для начинающих</title>
+  <style>
+    :root {
+      --ink: #20233a;
+      --muted: #687087;
+      --paper: #fffdf8;
+      --cream: #f7f2e8;
+      --blue: #3867d6;
+      --blue-dark: #244ba9;
+      --yellow: #ffd34e;
+      --coral: #ff806b;
+      --mint: #78c9ae;
+      --line: #e7e4dc;
+      --shadow: 0 18px 50px rgba(32,35,58,.09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--blue-dark); }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 12px clamp(18px, 4vw, 58px);
+      color: white; background: rgba(31,35,58,.96); backdrop-filter: blur(12px);
+      box-shadow: 0 6px 24px rgba(15,20,40,.12);
+    }
+    .brand { display:flex; align-items:center; gap:10px; color:white; text-decoration:none; font-weight:800; letter-spacing:.01em; }
+    .brand-mark { width:32px; height:32px; display:grid; grid-template-columns:repeat(2,1fr); gap:3px; transform:rotate(-8deg); }
+    .brand-mark i { border-radius:4px; background:#ffd34e; }
+    .brand-mark i:nth-child(2){background:#ff806b}.brand-mark i:nth-child(3){background:#78c9ae}.brand-mark i:nth-child(4){background:#5e8dff}
+    .topbar nav { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+    .topbar nav a { color:#e7eaff; text-decoration:none; padding:7px 10px; font-size:.88rem; border-radius:999px; }
+    .topbar nav a:hover { background:rgba(255,255,255,.12); }
+    .hero {
+      max-width:1200px; margin:34px auto 26px; padding:0 22px;
+      display:grid; grid-template-columns:1.04fr .96fr; gap:24px; align-items:center;
+    }
+    .hero-copy { padding:clamp(28px,5vw,62px); border-radius:30px; background:var(--paper); box-shadow:var(--shadow); position:relative; overflow:hidden; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--blue-dark); background:#edf2ff; border:1px solid #dfe7ff; padding:6px 12px; border-radius:999px; font-size:.82rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    h1 { font-size:clamp(2.4rem,5vw,4.7rem); line-height:1.02; letter-spacing:-.055em; margin:22px 0 16px; }
+    h1 span { color:var(--blue); }
+    .hero-copy p { color:var(--muted); font-size:1.08rem; max-width:540px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:13px; font-weight:800; text-decoration:none; border:1px solid transparent; cursor:pointer; font:inherit; font-weight:800; transition:transform .15s, box-shadow .15s; }
+    .button:hover { transform:translateY(-2px); }
+    .button.primary { color:white; background:var(--blue); box-shadow:0 9px 22px rgba(56,103,214,.22); }
+    .button.secondary { color:var(--ink); background:white; border-color:var(--line); }
+    .hero-image { overflow:hidden; border-radius:30px; background:#fff8e9; box-shadow:var(--shadow); }
+    .hero-image img { display:block; width:100%; height:100%; min-height:390px; object-fit:cover; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; }
+    .meta-pill { background:#f4f2ec; color:#596078; border-radius:999px; padding:6px 11px; font-size:.85rem; }
+    .layout { max-width:1200px; margin:0 auto; padding:0 22px 72px; display:grid; grid-template-columns:260px minmax(0,1fr); gap:24px; align-items:start; }
+    aside {
+      position:sticky; top:82px; background:var(--paper); padding:22px; border-radius:22px; box-shadow:var(--shadow);
+    }
+    aside h3 { margin:0 0 14px; font-size:1rem; }
+    .toc { list-style:none; margin:0; padding:0; display:grid; gap:5px; }
+    .toc a { display:block; text-decoration:none; color:#555d75; padding:8px 10px; border-radius:10px; font-size:.92rem; }
+    .toc a:hover { color:var(--blue-dark); background:#eef2ff; }
+    .progress-card { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+    .progress-heading { display:flex; justify-content:space-between; gap:10px; font-weight:800; font-size:.9rem; }
+    .progress-track { height:8px; border-radius:99px; overflow:hidden; background:#eceef4; margin:10px 0 8px; }
+    .progress-fill { width:0; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--blue),var(--mint)); transition:width .25s; }
+    .progress-card small { color:var(--muted); }
+    main { min-width:0; }
+    .intro-card, .chapter, .source-card { background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(22px,3.2vw,38px); margin-bottom:22px; }
+    .intro-card { border-left:6px solid var(--yellow); }
+    .intro-card h2, .chapter h2 { margin:0 0 12px; font-size:clamp(1.55rem,3vw,2.1rem); line-height:1.2; letter-spacing:-.025em; }
+    .chapter { scroll-margin-top:94px; }
+    .chapter-head { display:flex; gap:15px; align-items:flex-start; margin-bottom:20px; }
+    .step-number { flex:0 0 46px; height:46px; display:grid; place-items:center; border-radius:15px; color:white; background:var(--blue); font-size:1.1rem; font-weight:900; box-shadow:0 7px 16px rgba(56,103,214,.2); }
+    .chapter-head p { margin:5px 0 0; color:var(--muted); }
+    h3 { font-size:1.12rem; margin:24px 0 8px; }
+    p { margin:9px 0 14px; }
+    ul, ol { padding-left:1.35rem; }
+    li { margin:5px 0; }
+    .note { padding:14px 16px; background:#fff7dc; border:1px solid #f5e6ae; border-radius:14px; margin:18px 0; }
+    .tip { padding:14px 16px; background:#eaf7f1; border:1px solid #d4eee2; border-radius:14px; margin:18px 0; }
+    .warn { padding:14px 16px; background:#fff0ed; border:1px solid #ffdbd3; border-radius:14px; margin:18px 0; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .mini-card { border:1px solid var(--line); border-radius:16px; padding:16px; background:#fff; }
+    .mini-card h4 { margin:0 0 7px; }
+    .mini-card p { color:var(--muted); margin:0; font-size:.94rem; }
+    .piece-icon { height:84px; display:flex; align-items:center; justify-content:center; margin-bottom:8px; }
+    .piece-icon svg { max-width:100%; height:82px; }
+    .diagram-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0; }
+    .diagram-card { border:1px solid var(--line); border-radius:17px; padding:15px; background:white; text-align:center; }
+    .diagram-card h4 { margin:0 0 10px; }
+    .diagram-card svg { max-width:100%; height:auto; width:210px; }
+    .diagram-card figcaption { color:var(--muted); font-size:.88rem; margin-top:8px; }
+    .algorithm { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; background:#20243b; color:white; padding:13px 15px; border-radius:14px; margin:12px 0; }
+    .algorithm .alg-label { color:#bfc8e7; font-size:.84rem; display:block; margin-bottom:2px; }
+    .algorithm code { color:#ffe17a; font-size:1.06rem; font-weight:800; letter-spacing:.04em; word-break:break-word; }
+    .copy-btn { border:1px solid rgba(255,255,255,.24); color:white; background:rgba(255,255,255,.1); border-radius:9px; padding:7px 10px; cursor:pointer; font-weight:700; }
+    .copy-btn:hover { background:rgba(255,255,255,.2); }
+    .notation { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0; }
+    .notation div { background:#f4f6fb; border-radius:12px; padding:11px; }
+    .notation b { color:var(--blue-dark); font-size:1.14rem; display:block; }
+    .notation span { color:var(--muted); font-size:.88rem; }
+    .move-strip { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .move-strip span { background:#eef2ff; color:#294eaa; border:1px solid #dae4ff; padding:7px 10px; border-radius:9px; font-weight:800; }
+    .checkline { display:flex; align-items:flex-start; gap:10px; padding:13px 14px; border:1px solid var(--line); border-radius:13px; margin-top:14px; background:#fff; }
+    .checkline input { width:18px; height:18px; margin-top:4px; accent-color:var(--blue); }
+    .checkline label { cursor:pointer; }
+    .checkline strong { display:block; }
+    .source-card h2 { margin-top:0; }
+    .source-list { display:grid; gap:10px; }
+    .source-list a { overflow-wrap:anywhere; }
+    footer { max-width:1200px; margin:0 auto; padding:0 22px 38px; color:#7a7f90; text-align:center; font-size:.88rem; }
+    .backtop { float:right; text-decoration:none; font-weight:800; }
+    @media (max-width:900px) {
+      .hero { grid-template-columns:1fr; }
+      .hero-image img { min-height:300px; max-height:430px; }
+      .layout { grid-template-columns:1fr; }
+      aside { position:static; }
+      .toc { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:600px) {
+      .topbar { align-items:flex-start; flex-direction:column; }
+      .topbar nav { gap:2px; }
+      .topbar nav a { padding:5px 8px; font-size:.8rem; }
+      .hero { margin-top:16px; padding:0 13px; }
+      .hero-copy { padding:25px; }
+      .hero-image img { min-height:230px; }
+      .layout { padding:0 13px 50px; }
+      .intro-card,.chapter,.source-card { padding:22px 18px; }
+      .grid-2,.diagram-row { grid-template-columns:1fr; }
+      .notation { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .toc { grid-template-columns:1fr 1fr; }
+    }
+    @media print {
+      body { background:white; }
+      .topbar, aside, .hero-actions, .copy-btn, footer .backtop { display:none !important; }
+      .hero { display:block; margin:0 auto 15px; }
+      .hero-copy,.intro-card,.chapter,.source-card { box-shadow:none; border:1px solid #ddd; break-inside:avoid; }
+      .hero-image { display:none; }
+      .layout { display:block; }
+      a { color:inherit; text-decoration:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>КУБИК · ПРОСТО</span>
+    </a>
+    <nav aria-label="Навигация по книге">
+      <a href="#start">Начало</a>
+      <a href="#notation">Обозначения</a>
+      <a href="#steps">Сборка</a>
+      <a href="#algorithms">Формулы</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Онлайн-книга · для начинающих</span>
+      <h1>Собери свой <span>кубик</span> Рубика</h1>
+      <p>Понятная инструкция для классического кубика 3×3. Разберём детали, выучим обозначения и пройдём путь от первого белого креста до полностью собранного кубика.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#start">Начать обучение <span aria-hidden="true">→</span></a>
+        <button class="button secondary" onclick="window.print()" type="button">Распечатать книгу</button>
+      </div>
+      <div class="meta-row"><span class="meta-pill">7 этапов</span><span class="meta-pill">Для новичков</span><span class="meta-pill">Схемы и алгоритмы</span></div>
+    </div>
+    <div class="hero-image"><img src="assets/rubik-cover.png" alt="Объёмная иллюстрация классического кубика Рубика 3 на 3"></div>
+  </section>
+
+  <div class="layout">
+    <aside>
+      <h3>Содержание книги</h3>
+      <ul class="toc">
+        <li><a href="#start">Перед началом</a></li>
+        <li><a href="#notation">Обозначения ходов</a></li>
+        <li><a href="#cross">1. Белый крест</a></li>
+        <li><a href="#corners">2. Белые углы</a></li>
+        <li><a href="#middle">3. Средний слой</a></li>
+        <li><a href="#yellow-cross">4. Жёлтый крест</a></li>
+        <li><a href="#yellow-face">5. Жёлтая сторона</a></li>
+        <li><a href="#corner-place">6. Углы на места</a></li>
+        <li><a href="#edge-place">7. Рёбра на места</a></li>
+        <li><a href="#algorithms">Шпаргалка формул</a></li>
+      </ul>
+      <div class="progress-card">
+        <div class="progress-heading"><span>Мой прогресс</span><span id="progressText">0 из 7</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <small>Отмечай этапы по мере сборки.</small>
+      </div>
+    </aside>
+
+    <main>
+      <section class="intro-card" id="start">
+        <h2>Перед началом: познакомимся с кубиком</h2>
+        <p>В этой книге используется классический кубик Рубика <b>3×3</b>. У него шесть сторон и три вида деталей. Важно понимать: мы перемещаем не отдельные цветные наклейки, а целые детали кубика.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="piece-icon">
+              <svg viewBox="0 0 100 80" role="img" aria-label="Центральная деталь с одной цветной наклейкой"><rect x="22" y="7" width="56" height="56" rx="8" fill="#222735"/><rect x="28" y="13" width="44" height="44" rx="5" fill="#ffd34e"/><path d="M50 63v10" stroke="#222735" stroke-width="5" stroke-linecap="round"/></svg>
+            </div>
+            <h4>Центр</h4><p>Одна цветная наклейка. Центры задают цвет каждой стороны и остаются на своих местах относительно друг друга.</p>
+          </div>
+          <div class="mini-card">
+            <div class="piece-icon">
+              <svg viewBox="0 0 100 80" role="img" aria-label="Ребро с двумя цветными наклейками"><path d="M20 18Q20 9 29 9H71Q80 9 80 18V62Q80 71 71 71H29Q20 71 20 62Z" fill="#222735"/><path d="M27 16H73V40H27Z" fill="#fff"/><path d="M27 40H73V64H27Z" fill="#3867d6"/><path d="M27 40H73" stroke="#222735" stroke-width="4"/></svg>
+            </div>
+            <h4>Ребро</h4><p>Две цветные наклейки. Рёбра находятся между углами и должны совпасть с центрами двух сторон.</p>
+          </div>
+          <div class="mini-card">
+            <div class="piece-icon">
+              <svg viewBox="0 0 100 80" role="img" aria-label="Угловая деталь с тремя цветными наклейками"><path d="M22 18Q22 9 31 9H69Q78 9 78 18V56Q78 65 69 65H31Q22 65 22 56Z" fill="#222735"/><path d="M29 16H71V37H29Z" fill="#fff"/><path d="M29 37H50V58H29Z" fill="#3867d6"/><path d="M50 37H71V58H50Z" fill="#ff806b"/><path d="M29 37H71M50 37V58" stroke="#222735" stroke-width="4"/></svg>
+            </div>
+            <h4>Угол</h4><p>Три цветные наклейки. Каждый угол должен оказаться между центрами трёх соответствующих цветов.</p>
+          </div>
+          <div class="mini-card">
+            <div class="piece-icon">
+              <svg viewBox="0 0 100 80" role="img" aria-label="Кубик с шестью сторонами"><g stroke="#20233a" stroke-width="4"><rect x="9" y="20" width="25" height="25" rx="4" fill="#fff"/><rect x="37" y="20" width="25" height="25" rx="4" fill="#ffd34e"/><rect x="65" y="20" width="25" height="25" rx="4" fill="#ff806b"/><rect x="9" y="48" width="25" height="25" rx="4" fill="#3867d6"/><rect x="37" y="48" width="25" height="25" rx="4" fill="#78c9ae"/><rect x="65" y="48" width="25" height="25" rx="4" fill="#f49b45"/></g></svg>
+            </div>
+            <h4>Цвета сторон</h4><p>У стандартного кубика противоположные стороны обычно белая–жёлтая, синяя–зелёная, красная–оранжевая.</p>
+          </div>
+        </div>
+        <div class="note"><b>Как держать кубик:</b> сначала белая сторона будет сверху. Когда соберёшь белый крест и белые углы, переверни кубик: белая сторона окажется снизу, а жёлтая — сверху. На следующих этапах сохраняй это положение.</div>
+      </section>
+
+      <section class="chapter" id="notation">
+        <div class="chapter-head"><div class="step-number">i</div><div><h2>Как читать обозначения ходов</h2><p>Алгоритмы записываются латинскими буквами. Каждая буква означает поворот одной грани.</p></div></div>
+        <div class="notation">
+          <div><b>R</b><span>правая грань</span></div>
+          <div><b>L</b><span>левая грань</span></div>
+          <div><b>U</b><span>верхняя грань</span></div>
+          <div><b>D</b><span>нижняя грань</span></div>
+          <div><b>F</b><span>передняя грань</span></div>
+          <div><b>B</b><span>задняя грань</span></div>
+        </div>
+        <p>Дополнительные знаки показывают направление и количество поворотов:</p>
+        <div class="grid-2">
+          <div class="mini-card"><h4>Буква без знака — R</h4><p>Поверни указанную грань на 90° по часовой стрелке, если смотреть прямо на эту грань.</p></div>
+          <div class="mini-card"><h4>Апостроф — R′</h4><p>Поверни грань на 90° против часовой стрелки.</p></div>
+          <div class="mini-card"><h4>Цифра 2 — U2</h4><p>Поверни грань на 180° — это два поворота по 90°.</p></div>
+          <div class="mini-card"><h4>Порядок важен</h4><p>Выполняй движения слева направо, не меняя положение кубика без указания.</p></div>
+        </div>
+        <div class="tip"><b>Совет:</b> перед каждым алгоритмом проверь, где находятся верхняя (U), передняя (F), правая (R) и левая (L) грани. Не вращай весь кубик в руках во время выполнения формулы.</div>
+      </section>
+
+      <div id="steps"></div>
+      <section class="chapter" id="cross">
+        <div class="chapter-head"><div class="step-number">1</div><div><h2>Собираем белый крест</h2><p>Сначала найдём четыре белых ребра и расположим их вокруг белого центра.</p></div></div>
+        <p>Для начала удобнее собрать так называемую <b>ромашку</b>: поставь жёлтый центр сверху и найди четыре ребра, на которых есть белый цвет. Перемести их так, чтобы белые наклейки окружили жёлтый центр.</p>
+        <div class="diagram-row">
+          <figure class="diagram-card"><h4>1. Ромашка</h4><svg viewBox="0 0 210 210" data-face="daisy" aria-label="Вид сверху: белые рёбра вокруг жёлтого центра"></svg><figcaption>Белые рёбра вокруг жёлтого центра. Углы пока не важны.</figcaption></figure>
+          <figure class="diagram-card"><h4>2. Белый крест</h4><svg viewBox="0 0 210 210" data-face="whitecross" aria-label="Белый крест на стороне кубика"></svg><figcaption>Совмести боковой цвет ребра с центром и поверни эту сторону дважды.</figcaption></figure>
+        </div>
+        <ol>
+          <li>Поверни верхнюю грань так, чтобы боковой цвет одного белого ребра совпал с центром соответствующей стороны.</li>
+          <li>Поверни эту боковую грань на 180°. Белое ребро переместится вниз, к белому центру.</li>
+          <li>Повтори то же самое для остальных трёх белых рёбер.</li>
+        </ol>
+        <div class="note"><b>Проверка:</b> белый крест готов не только тогда, когда на белой стороне виден крест. Боковой цвет каждого ребра также должен совпадать с цветом соответствующего центра.</div>
+        <label class="checkline"><input type="checkbox" data-progress="cross"><span><strong>Этап выполнен</strong>Белый крест собран, все четыре боковых цвета совпадают с центрами.</span></label>
+      </section>
+
+      <section class="chapter" id="corners">
+        <div class="chapter-head"><div class="step-number">2</div><div><h2>Собираем белые углы</h2><p>Теперь нужно завершить первый слой, поставив на место четыре угловые детали с белым цветом.</p></div></div>
+        <p>Найди в верхнем слое угол, на котором есть белая наклейка. По двум другим цветам определи, между какими центрами он должен стоять. Поверни верхнюю грань так, чтобы нужный угол оказался прямо над своим местом.</p>
+        <p>Поверни весь кубик так, чтобы нужное место оказалось спереди справа. Повторяй короткую формулу, пока угол не встанет правильно.</p>
+        <div class="algorithm"><div><span class="alg-label">Формула для установки угла</span><code>R U R′ U′</code></div><button class="copy-btn" data-copy="R U R' U'">Копировать</button></div>
+        <div class="diagram-row">
+          <figure class="diagram-card"><h4>Найди правильное место</h4><svg viewBox="0 0 210 210" data-face="corner-slot" aria-label="Схема положения белого угла над нужным местом"></svg><figcaption>Угол должен стоять над промежутком между двумя совпадающими центрами.</figcaption></figure>
+          <figure class="diagram-card"><h4>Повтори формулу</h4><div class="piece-icon"><svg viewBox="0 0 210 145" aria-label="Стрелка, показывающая повторение алгоритма" role="img"><path d="M20 72H165" stroke="#3867d6" stroke-width="12" stroke-linecap="round"/><path d="M145 42L181 72L145 102" fill="none" stroke="#3867d6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 25C75 5 130 5 150 28" fill="none" stroke="#ff806b" stroke-width="7" stroke-linecap="round"/><path d="M136 17L153 31L132 39" fill="none" stroke="#ff806b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption>Иногда формулу нужно повторить несколько раз — это нормально.</figcaption></figure>
+        </div>
+        <p>Когда один угол установлен, поверни верхнюю грань к следующему белому углу и повтори действия. Если белый угол застрял в нижнем слое неправильно, выполни формулу один раз, чтобы вывести его наверх, а затем установи заново.</p>
+        <div class="tip"><b>Проверка:</b> нижняя (белая) сторона должна стать полностью белой, а нижний ряд каждой боковой стороны — совпасть по цвету.</div>
+        <label class="checkline"><input type="checkbox" data-progress="corners"><span><strong>Этап выполнен</strong>Белая сторона собрана полностью, первый слой совпадает по боковым цветам.</span></label>
+      </section>
+
+      <section class="chapter" id="middle">
+        <div class="chapter-head"><div class="step-number">3</div><div><h2>Собираем средний слой</h2><p>На этом этапе устанавливаем четыре ребра, в которых нет жёлтого цвета.</p></div></div>
+        <p>Ищи в верхнем слое ребро без жёлтой наклейки. Поверни верхнюю грань так, чтобы цвет на передней стороне ребра совпал с цветом переднего центра. Второй цвет подскажет, нужно ли вставить ребро вправо или влево.</p>
+        <div class="grid-2">
+          <div class="mini-card"><h4>Ребро уходит вправо</h4><p>Совмести передний цвет с центром и используй правую формулу.</p><div class="move-strip"><span>верх</span><span>вправо</span><span>вниз</span></div><div class="algorithm"><div><span class="alg-label">Вставка вправо</span><code>U R U′ R′ U′ F′ U F</code></div><button class="copy-btn" data-copy="U R U' R' U' F' U F">Копировать</button></div></div>
+          <div class="mini-card"><h4>Ребро уходит влево</h4><p>Совмести передний цвет с центром и используй левую формулу.</p><div class="move-strip"><span>верх</span><span>влево</span><span>вниз</span></div><div class="algorithm"><div><span class="alg-label">Вставка влево</span><code>U′ L′ U L U F U′ F′</code></div><button class="copy-btn" data-copy="U' L' U L U F U' F'">Копировать</button></div></div>
+        </div>
+        <p>Продолжай, пока все четыре ребра без жёлтого цвета не окажутся в среднем слое. Если нужное ребро уже находится в среднем слое, но стоит неправильно, вставь на его место другое ребро одной из формул — неправильная деталь выйдет наверх. После этого установи её верно.</p>
+        <div class="note"><b>Проверка:</b> два нижних слоя собраны. Белая сторона и средний пояс боковых сторон должны быть однотонными.</div>
+        <label class="checkline"><input type="checkbox" data-progress="middle"><span><strong>Этап выполнен</strong>Первый и средний слои полностью собраны.</span></label>
+      </section>
+
+      <section class="chapter" id="yellow-cross">
+        <div class="chapter-head"><div class="step-number">4</div><div><h2>Делаем жёлтый крест</h2><p>Переверни внимание на верхнюю сторону: теперь работаем с жёлтыми рёбрами.</p></div></div>
+        <p>Держи кубик жёлтым центром вверх, а собранные два слоя — снизу. Пока не обращай внимания на углы верхней стороны. Нас интересуют только четыре ребра вокруг жёлтого центра.</p>
+        <div class="diagram-row">
+          <figure class="diagram-card"><h4>Точка</h4><svg viewBox="0 0 210 210" data-face="yellow-dot" aria-label="Жёлтый центр без жёлтых рёбер сверху"></svg><figcaption>Вид сверху: жёлтый только центр.</figcaption></figure>
+          <figure class="diagram-card"><h4>Уголок</h4><svg viewBox="0 0 210 210" data-face="yellow-l" aria-label="Жёлтые рёбра образуют уголок"></svg><figcaption>Поверни кубик так, чтобы уголок был слева-сзади.</figcaption></figure>
+          <figure class="diagram-card"><h4>Линия</h4><svg viewBox="0 0 210 210" data-face="yellow-line" aria-label="Жёлтая линия из трёх элементов"></svg><figcaption>Держи линию горизонтально.</figcaption></figure>
+          <figure class="diagram-card"><h4>Крест</h4><svg viewBox="0 0 210 210" data-face="yellow-cross" aria-label="Жёлтый крест на верхней стороне"></svg><figcaption>Все четыре жёлтых ребра смотрят вверх.</figcaption></figure>
+        </div>
+        <div class="algorithm"><div><span class="alg-label">Формула жёлтого креста</span><code>F R U R′ U′ F′</code></div><button class="copy-btn" data-copy="F R U R' U' F'">Копировать</button></div>
+        <p>Если видишь линию — держи её горизонтально. Если видишь уголок — расположи его так, чтобы жёлтые рёбра находились сзади и слева, образуя угол в верхнем левом секторе. Выполни формулу и посмотри на результат. Для точки формулу может понадобиться выполнить несколько раз с новой ориентацией рисунка.</p>
+        <label class="checkline"><input type="checkbox" data-progress="yellow-cross"><span><strong>Этап выполнен</strong>На верхней стороне получился жёлтый крест.</span></label>
+      </section>
+
+      <section class="chapter" id="yellow-face">
+        <div class="chapter-head"><div class="step-number">5</div><div><h2>Делаем всю верхнюю сторону жёлтой</h2><p>Теперь разворачиваем жёлтые углы, не меняя уже собранные нижние слои.</p></div></div>
+        <p>Жёлтый крест уже готов, но углы могут быть повёрнуты жёлтой наклейкой в сторону. Нужно добиться, чтобы вся верхняя сторона стала жёлтой. Для этого используется формула «Сун».</p>
+        <div class="algorithm"><div><span class="alg-label">Формула разворота углов</span><code>R U R′ U R U2 R′</code></div><button class="copy-btn" data-copy="R U R' U R U2 R'">Копировать</button></div>
+        <ol>
+          <li>Посмотри на верхние углы и найди жёлтые наклейки.</li>
+          <li>Расположи кубик по рисунку: если жёлтая наклейка одного угла уже смотрит вверх, держи этот угол спереди слева. Если два соседних угла смотрят жёлтым в сторону — расположи эту пару справа.</li>
+          <li>Выполни формулу. При необходимости поверни только верхнюю грань (U), чтобы подобрать положение, и повтори.</li>
+        </ol>
+        <figure class="diagram-card"><h4>Цель этапа</h4><svg viewBox="0 0 210 210" data-face="all-yellow" aria-label="Полностью жёлтая верхняя сторона"></svg><figcaption>Вся верхняя сторона должна стать жёлтой. Боковые детали пока могут стоять не на своих местах.</figcaption></figure>
+        <div class="warn"><b>Важно:</b> на этом этапе верхняя сторона станет жёлтой, но кубик ещё не обязательно собран. Следующие два шага расставят последние детали по правильным местам.</div>
+        <label class="checkline"><input type="checkbox" data-progress="yellow-face"><span><strong>Этап выполнен</strong>Все девять наклеек верхней стороны жёлтые.</span></label>
+      </section>
+
+      <section class="chapter" id="corner-place">
+        <div class="chapter-head"><div class="step-number">6</div><div><h2>Расставляем жёлтые углы по местам</h2><p>Цвет верхней стороны уже собран. Теперь проверяем, подходят ли боковые цвета углов к центрам.</p></div></div>
+        <p>Найди два соседних угла верхнего слоя, у которых боковые цвета совпадают с центрами соседних сторон. Поверни верхнюю грань так, чтобы эта подходящая пара оказалась сзади. Затем выполни формулу перестановки углов.</p>
+        <div class="algorithm"><div><span class="alg-label">Формула перестановки углов</span><code>R′ F R′ B2 R F′ R′ B2 R2</code></div><button class="copy-btn" data-copy="R' F R' B2 R F' R' B2 R2">Копировать</button></div>
+        <p>Если ни одна пара не совпадает, выполни формулу один раз с любого положения, затем снова осмотри кубик. Когда найдёшь подходящую пару, поставь её назад и повтори формулу по инструкции.</p>
+        <div class="tip"><b>Проверка:</b> все четыре угла находятся между центрами своих цветов. Верхняя сторона остаётся полностью жёлтой.</div>
+        <label class="checkline"><input type="checkbox" data-progress="corner-place"><span><strong>Этап выполнен</strong>Все жёлтые углы стоят на своих местах.</span></label>
+      </section>
+
+      <section class="chapter" id="edge-place">
+        <div class="chapter-head"><div class="step-number">7</div><div><h2>Расставляем последние рёбра</h2><p>Осталось переместить рёбра верхнего слоя, чтобы боковые стороны стали однотонными.</p></div></div>
+        <p>Посмотри на боковые стороны. Если одна сторона уже собрана полностью, поверни верхнюю грань так, чтобы эта сторона оказалась сзади. Теперь можно циклически переставить три оставшихся ребра.</p>
+        <div class="algorithm"><div><span class="alg-label">Формула перестановки рёбер</span><code>R U′ R U R U R U′ R′ U′ R2</code></div><button class="copy-btn" data-copy="R U' R U R U R U' R' U' R2">Копировать</button></div>
+        <p>Выполни формулу один раз и проверь результат. Иногда её нужно повторить ещё раз. Если сначала нет ни одной полностью собранной боковой стороны, выполни формулу один раз с любого положения, затем найди готовую сторону, поставь её назад и продолжи.</p>
+        <div class="note"><b>Финиш!</b> Кубик собран, когда верхняя сторона жёлтая, нижняя белая, а все боковые стороны однотонные.</div>
+        <label class="checkline"><input type="checkbox" data-progress="edge-place"><span><strong>Этап выполнен</strong>Все рёбра на местах — кубик Рубика собран!</span></label>
+      </section>
+
+      <section class="chapter" id="algorithms">
+        <div class="chapter-head"><div class="step-number">★</div><div><h2>Шпаргалка: все основные формулы</h2><p>Сохрани этот блок — он пригодится, когда будешь тренироваться самостоятельно.</p></div></div>
+        <div class="algorithm"><div><span class="alg-label">Белые углы</span><code>R U R′ U′</code></div><button class="copy-btn" data-copy="R U R' U'">Копировать</button></div>
+        <div class="algorithm"><div><span class="alg-label">Средний слой — вправо</span><code>U R U′ R′ U′ F′ U F</code></div><button class="copy-btn" data-copy="U R U' R' U' F' U F">Копировать</button></div>
+        <div class="algorithm"><div><span class="alg-label">Средний слой — влево</span><code>U′ L′ U L U F U′ F′</code></div><button class="copy-btn" data-copy="U' L' U L U F U' F'">Копировать</button></div>
+        <div class="algorithm"><div><span class="alg-label">Жёлтый крест</span><code>F R U R′ U′ F′</code></div><button class="copy-btn" data-copy="F R U R' U' F'">Копировать</button></div>
+        <div class="algorithm"><div><span class="alg-label">Жёлтые углы вверх</span><code>R U R′ U R U2 R′</code></div><button class="copy-btn" data-copy="R U R' U R U2 R'">Копировать</button></div>
+        <div class="algorithm"><div><span class="alg-label">Перестановка углов</span><code>R′ F R′ B2 R F′ R′ B2 R2</code></div><button class="copy-btn" data-copy="R' F R' B2 R F' R' B2 R2">Копировать</button></div>
+        <div class="algorithm"><div><span class="alg-label">Перестановка рёбер</span><code>R U′ R U R U R U′ R′ U′ R2</code></div><button class="copy-btn" data-copy="R U' R U R U R U' R' U' R2">Копировать</button></div>
+      </section>
+
+      <section class="source-card">
+        <h2>Материалы для подготовки</h2>
+        <p>Инструкция составлена для начинающих по послойному методу сборки 3×3. Для дополнительного изучения можно посмотреть следующие руководства:</p>
+        <div class="source-list">
+          <a href="https://rubiks.com/solve-guide" target="_blank" rel="noopener">Официальное руководство Rubik’s — Solve Guide</a>
+          <a href="https://speedcubing.org/pages/how-to-solve-a-3x3x3-written-tutorial" target="_blank" rel="noopener">Speedcubing.org — письменное руководство по сборке 3×3</a>
+          <a href="https://www.jperm.net/3x3/cfop" target="_blank" rel="noopener">J Perm — материалы по методам сборки 3×3</a>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem;margin-top:18px">Иллюстрация обложки создана специально для этой онлайн-книги. Схемы цветных граней нарисованы в самой странице.</p>
+      </section>
+    </main>
+  </div>
+  <footer>Онлайн-книга «Собери свой кубик Рубика» · Учебный материал для начинающих <a class="backtop" href="#top">Наверх ↑</a></footer>
+
+  <script>
+    // Рисуем простые схемы верхней грани: цветные клетки — нужные наклейки, серые — остальные.
+    const facePatterns = {
+      daisy:       { colors:['#e8ebf2','#fff','#e8ebf2','#fff','#ffd34e','#fff','#e8ebf2','#fff','#e8ebf2'] },
+      whitecross:  { colors:['#e8ebf2','#fff','#e8ebf2','#fff','#fff','#fff','#e8ebf2','#fff','#e8ebf2'] },
+      'yellow-dot':{ colors:['#e8ebf2','#e8ebf2','#e8ebf2','#e8ebf2','#ffd34e','#e8ebf2','#e8ebf2','#e8ebf2','#e8ebf2'] },
+      'yellow-l':  { colors:['#e8ebf2','#ffd34e','#e8ebf2','#ffd34e','#ffd34e','#e8ebf2','#e8ebf2','#e8ebf2','#e8ebf2'] },
+      'yellow-line':{colors:['#e8ebf2','#e8ebf2','#e8ebf2','#ffd34e','#ffd34e','#ffd34e','#e8ebf2','#e8ebf2','#e8ebf2'] },
+      'yellow-cross':{colors:['#e8ebf2','#ffd34e','#e8ebf2','#ffd34e','#ffd34e','#ffd34e','#e8ebf2','#ffd34e','#e8ebf2'] },
+      'all-yellow': {colors:Array(9).fill('#ffd34e')},
+      'corner-slot': {colors:['#e8ebf2','#fff','#e8ebf2','#3867d6','#78c9ae','#ff806b','#e8ebf2','#fff','#e8ebf2']}
+    };
+    document.querySelectorAll('svg[data-face]').forEach(svg => {
+      const p = facePatterns[svg.dataset.face];
+      if (!p) return;
+      const cell=55, gap=5, start=12;
+      let out = '<rect x="2" y="2" width="206" height="206" rx="18" fill="#252a3b"/>';
+      p.colors.forEach((c,i) => {
+        const x=start+(i%3)*(cell+gap), y=start+Math.floor(i/3)*(cell+gap);
+        out += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="7" fill="${c}" stroke="#171b28" stroke-width="3"/>`;
+      });
+      svg.innerHTML = out;
+    });
+
+    const checks = [...document.querySelectorAll('[data-progress]')];
+    const key = 'rubikBookProgress';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) { saved = {}; }
+    checks.forEach(input => {
+      input.checked = !!saved[input.dataset.progress];
+      input.addEventListener('change', () => {
+        saved[input.dataset.progress] = input.checked;
+        localStorage.setItem(key, JSON.stringify(saved));
+        updateProgress();
+      });
+    });
+    function updateProgress() {
+      const count = checks.filter(c => c.checked).length;
+      document.getElementById('progressText').textContent = `${count} из ${checks.length}`;
+      document.getElementById('progressFill').style.width = `${count/checks.length*100}%`;
+    }
+    updateProgress();
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const value = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+          const old = btn.textContent;
+          btn.textContent = 'Скопировано ✓';
+          setTimeout(() => btn.textContent = old, 1200);
+        } catch(e) {
+          const area = document.createElement('textarea');
+          area.value = value; document.body.appendChild(area); area.select();
+          document.execCommand('copy'); area.remove();
+          btn.textContent = 'Скопировано ✓';
+          setTimeout(() => btn.textContent = 'Копировать', 1200);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
